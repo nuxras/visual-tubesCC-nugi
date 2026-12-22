@@ -2,7 +2,21 @@
 
 Tampilan website untuk demo load balancing. Website yang sama dipasang di dua instance EC2 di belakang load balancer, dengan MariaDB di instance terpisah. Setiap halaman menampilkan nomor server yang menjawab: **Server 1 biru**, **Server 2 oranye**.
 
+![Halaman arsitektur bergantian dijawab Server 1 yang biru dan Server 2 yang oranye](docs/animasi.webp)
+
 PHP polos, HTML, dan CSS. Tanpa framework, build step, atau CDN.
+
+## Tampilan
+
+| Login, dijawab Server 1 | Menu utama, dijawab Server 2 |
+| --- | --- |
+| ![Halaman login berwarna biru](docs/login.webp) | ![Menu utama berwarna oranye](docs/menu.webp) |
+
+![Lima kartu anggota kelompok](docs/anggota.webp)
+
+Di HP:
+
+![Halaman login, menu, anggota, dan arsitektur di layar HP](docs/hp.webp)
 
 ## Menjalankan di lokal
 
@@ -49,6 +63,7 @@ assets/
   server-2.svg     Ikon tab Server 2
   img/             Ilustrasi 3D (WebP): panggung, peta, peran, panah, dan paket
   archivo-latin.woff2   Font Archivo (SIL Open Font License 1.1)
+docs/              Gambar untuk README ini, tidak dipakai website
 ```
 
 ## Serah terima untuk Veraldo
