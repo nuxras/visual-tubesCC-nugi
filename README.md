@@ -86,7 +86,7 @@ Yang perlu diperhatikan:
 2. **Password.** Simpan dengan `password_hash()` dan periksa dengan `password_verify()`. Hapus akun `demo`.
 3. **Kredensial database.** Jangan ditulis di file yang masuk repo. Pakai environment variable atau file konfigurasi yang ada di `.gitignore`.
 4. **Escaping.** Kembalikan data apa adanya dari database. Halaman sudah memanggil `e()`, pembungkus `htmlspecialchars`, saat mencetak.
-5. **Tulisan di kolom `peran`.** Nama di diagram dan gambar di kartu anggota dicocokkan dari kata "Load Balancer", "Web Server 1", "Web Server 2", "Database", dan "Pengujian". Kalau tulisannya diubah, nama di diagram hilang dan kartu memakai gambar umum.
+5. **Tulisan di kolom `peran`.** Nama di diagram dan gambar di kartu anggota dicocokkan dari kata "Load Balancer", "Web Server 1", "Web Server 2", "Database", "Jaringan", dan "Pengujian". Kalau tulisannya diubah, nama di diagram hilang dan kartu memakai gambar umum.
 
 ## Health check
 

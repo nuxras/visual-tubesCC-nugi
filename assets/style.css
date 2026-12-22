@@ -652,7 +652,7 @@ button:active {
 /* Laptop dan proyektor: satu layar penuh berwarna server, ukuran mengikuti tinggi layar */
 @media (min-width: 60rem) {
     html {
-        font-size: clamp(0.875rem, 0.25rem + 1.4vh, 1.375rem);
+        font-size: clamp(0.875rem, 0.25rem + 1.4vh, min(1.375rem, 1.35vw));
     }
 
     body {
@@ -768,7 +768,7 @@ button:active {
         line-height: 0.8;
     }
 
-    @media (max-width: 71.99rem) {
+    @media (max-width: 79.99rem) {
         .tata-lebar .penanda {
             gap: 1rem;
         }
@@ -930,6 +930,27 @@ button:active {
     .label-web1 { bottom: 88.5%; left: 43%; }
     .label-web2 { top: 83%; left: 62%; }
     .label-db { bottom: 79%; right: 2%; }
+    .label-jaringan { top: 74%; left: min(79.5%, 50% + 50vw - 16.5rem); }
+    .label-uji { top: 83%; left: 21.5%; }
+
+    /* Jendela sempit: label diringkas supaya tidak bertumpuk */
+    @media (max-width: 79.99rem) {
+        .label {
+            padding: 0.5rem 0.75rem;
+            font-size: 0.875rem;
+        }
+
+        .label strong {
+            font-size: 1.0625rem;
+        }
+
+        .label-jaringan { left: 79%; }
+
+        .label-jaringan span:not(.label-nama),
+        .label-uji span:not(.label-nama) {
+            display: none;
+        }
+    }
 }
 
 @media (prefers-reduced-motion: reduce) {

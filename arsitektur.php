@@ -31,6 +31,17 @@ $label = [
     ['db',   'Database',      'MariaDB, dipakai kedua web server',      $penanggung_jawab('Database')],
 ];
 
+// Dua peran ini bukan mesin, jadi hanya tampil kalau ada orangnya.
+$pendukung = [
+    ['jaringan', 'Jaringan & Tampilan',  'Pipa penghubung semua mesin',  $penanggung_jawab('Jaringan')],
+    ['uji',      'Pengujian & Analisis', 'Menguji dari sisi pengunjung', $penanggung_jawab('Pengujian')],
+];
+foreach ($pendukung as $baris) {
+    if ($baris[3] !== '') {
+        $label[] = $baris;
+    }
+}
+
 page_start('Arsitektur', 'arsitektur.php');
 ?>
             <h1>Arsitektur</h1>
