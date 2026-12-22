@@ -1,0 +1,946 @@
+/* Archivo, lisensi SIL Open Font License 1.1. Disimpan lokal, tanpa CDN. */
+@font-face {
+    font-family: "Archivo";
+    src: url("archivo-latin.woff2") format("woff2");
+    font-weight: 400 900;
+    font-stretch: 62% 125%;
+    font-display: swap;
+}
+
+/* Warna server hanya diatur di sini. Ilustrasinya ada di assets/img. */
+:root {
+    --biru: #1450d2;
+    --oranye: #ff8a00;
+
+    --tinta: #0b1638;
+    --tinta-redup: #46527a;
+    --dasar: #ffffff;
+    --isian: #eef2fc;
+    --garis: #c6d0ea;
+    --garis-tegas: #76829c;
+    --bahaya: #b3141c;
+    --bahaya-isian: #fdeeee;
+
+    --sudut: 0.875rem;
+    --sudut-besar: 1.75rem;
+}
+
+.server-1 {
+    --server: var(--biru);
+    --di-atas-server: #ffffff;
+}
+
+.server-2 {
+    --server: var(--oranye);
+    --di-atas-server: var(--tinta);
+}
+
+.latar-tampilan { background: #bcd2ff; }
+.latar-web1 { background: var(--biru); }
+.latar-database { background: var(--tinta); }
+.latar-web2 { background: var(--oranye); }
+.latar-pengujian { background: #ffd09a; }
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+html {
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+}
+
+body {
+    margin: 0;
+    background: var(--dasar);
+    color: var(--tinta);
+    font: 400 1.0625rem/1.45 "Archivo", system-ui, sans-serif;
+    caret-color: var(--tinta);
+}
+
+h1,
+h2,
+p,
+ul,
+dl,
+dd {
+    margin: 0;
+    padding: 0;
+}
+
+ul {
+    list-style: none;
+}
+
+img {
+    display: block;
+    max-width: 100%;
+    height: auto;
+}
+
+h1 {
+    font-size: 2.5rem;
+    font-weight: 850;
+    font-stretch: 92%;
+    line-height: 1.02;
+    letter-spacing: -0.025em;
+    word-spacing: 0.08em;
+    text-wrap: balance;
+}
+
+svg {
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2.25;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+::selection {
+    background: var(--tinta);
+    color: #ffffff;
+}
+
+:focus-visible {
+    outline: 3px solid var(--tinta);
+    outline-offset: 3px;
+}
+
+main:focus {
+    outline: none;
+}
+
+.lompat {
+    position: fixed;
+    z-index: 9;
+    top: 0.75rem;
+    left: 0.75rem;
+    padding: 0.75rem 1rem;
+    border-radius: var(--sudut);
+    background: var(--dasar);
+    color: var(--tinta);
+    transform: translateY(-200%);
+}
+
+.lompat:focus {
+    transform: none;
+}
+
+.pengantar {
+    margin-top: 0.5rem;
+    color: var(--tinta-redup);
+}
+
+/* Penanda server */
+.penanda {
+    position: relative;
+    overflow: hidden;
+    padding: 1.125rem 1.25rem;
+    background: var(--server);
+    color: var(--di-atas-server);
+}
+
+.penanda-nama {
+    position: relative;
+    z-index: 1;
+    font-size: 4rem;
+    font-weight: 880;
+    font-stretch: 92%;
+    line-height: 0.95;
+    letter-spacing: -0.035em;
+    word-spacing: 0.06em;
+}
+
+.penanda-jam {
+    position: relative;
+    z-index: 1;
+    width: fit-content;
+    margin-top: 0.625rem;
+    padding: 0.25rem 0.75rem;
+    border-radius: 99rem;
+    background: var(--dasar);
+    color: var(--tinta);
+    font-size: 0.875rem;
+    font-variant-numeric: tabular-nums;
+}
+
+.penanda-gambar {
+    position: absolute;
+}
+
+.penanda-gambar img {
+    width: 100%;
+}
+
+/* Navigasi */
+.navigasi ul {
+    display: flex;
+    gap: 0.125rem;
+    width: fit-content;
+    max-width: 100%;
+    padding: 0.3125rem;
+    border-radius: 99rem;
+    background: var(--isian);
+}
+
+.navigasi a {
+    display: block;
+    padding: 0.625rem 1rem;
+    border-radius: 99rem;
+    color: var(--tinta);
+    font-weight: 650;
+    line-height: 1.25;
+    text-decoration: none;
+    transition: background-color 150ms, color 150ms;
+}
+
+.navigasi a:hover {
+    background: var(--garis);
+}
+
+.navigasi a[aria-current] {
+    background: var(--tinta);
+    color: #ffffff;
+}
+
+/* Login */
+.masuk form {
+    display: grid;
+    margin-top: 1.75rem;
+}
+
+label {
+    margin-bottom: 0.4375rem;
+    font-weight: 650;
+}
+
+input {
+    width: 100%;
+    height: 3.5rem;
+    margin-bottom: 1.25rem;
+    padding: 0 1.125rem;
+    border: 2px solid var(--garis-tegas);
+    border-radius: var(--sudut);
+    background: var(--dasar);
+    color: inherit;
+    font: inherit;
+    font-size: 1.25rem;
+    transition: border-color 150ms, box-shadow 150ms;
+}
+
+input:hover {
+    border-color: var(--tinta);
+}
+
+input:focus-visible {
+    border-color: var(--tinta);
+    outline: 4px solid var(--server);
+    outline-offset: 0;
+}
+
+input[aria-invalid] {
+    border-color: var(--bahaya);
+}
+
+button {
+    height: 3.75rem;
+    margin-top: 0.5rem;
+    border: 0;
+    border-radius: var(--sudut);
+    background: var(--server);
+    color: var(--di-atas-server);
+    font: inherit;
+    font-size: 1.3125rem;
+    font-weight: 750;
+    cursor: pointer;
+    transition: background-color 150ms, color 150ms, transform 150ms;
+}
+
+button:hover {
+    background: var(--tinta);
+    color: #ffffff;
+}
+
+button:active {
+    transform: scale(0.985);
+}
+
+.pesan-error {
+    display: flex;
+    gap: 0.75rem;
+    margin-bottom: 1.25rem;
+    padding: 0.875rem 1rem;
+    border-radius: var(--sudut);
+    background: var(--bahaya-isian);
+    color: var(--bahaya);
+    font-weight: 650;
+}
+
+.pesan-error svg {
+    flex: none;
+    width: 1.5rem;
+    height: 1.5rem;
+}
+
+/* Menu utama: dua pintu bergambar */
+.menu {
+    display: grid;
+    gap: 1rem;
+    margin-top: 1.25rem;
+}
+
+.menu a {
+    display: grid;
+    grid-template-rows: minmax(9.5rem, 1fr) auto auto;
+    grid-template-columns: minmax(0, 1fr) auto;
+    column-gap: 1rem;
+    min-height: 0;
+    padding-bottom: 1.125rem;
+    overflow: hidden;
+    border-radius: 1.375rem;
+    background: var(--isian);
+    color: inherit;
+    text-decoration: none;
+    transition: background-color 200ms, color 200ms;
+}
+
+.menu-gambar {
+    grid-column: 1 / -1;
+    position: relative;
+    display: block;
+    min-height: 0;
+    margin-bottom: 0.9375rem;
+    overflow: hidden;
+    background: var(--server);
+}
+
+.menu-gambar img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    max-width: none;
+    object-fit: cover;
+    transition: transform 500ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.menu-anggota {
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: minmax(0, 1fr);
+}
+
+.menu-anggota > span {
+    position: relative;
+    overflow: hidden;
+}
+
+.menu-peta img {
+    object-position: 50% 48%;
+}
+
+.menu .latar-tampilan img { object-position: 42% 50%; }
+.menu .latar-web1 img { object-position: 32% 50%; }
+.menu .latar-web2 img { object-position: 20% 50%; }
+.menu .latar-pengujian img { object-position: 40% 50%; }
+
+.menu-judul {
+    padding-left: 1.375rem;
+    font-size: 1.875rem;
+    font-weight: 800;
+    font-stretch: 94%;
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+    word-spacing: 0.06em;
+}
+
+.menu-isi {
+    grid-column: 1;
+    padding-left: 1.375rem;
+}
+
+.menu svg {
+    grid-area: 2 / 2 / span 2;
+    align-self: center;
+    width: 3.25rem;
+    height: 3.25rem;
+    margin-right: 1.25rem;
+    padding: 0.8125rem;
+    border-radius: 50%;
+    background: var(--server);
+    color: var(--di-atas-server);
+}
+
+.menu a:hover {
+    background: var(--tinta);
+    color: #ffffff;
+}
+
+.menu a:hover img {
+    transform: scale(1.06);
+}
+
+/* Kartu anggota */
+.anggota {
+    display: grid;
+    gap: 0.875rem;
+    margin-top: 1.25rem;
+}
+
+.anggota li {
+    display: grid;
+    grid-template-columns: 8.5rem minmax(0, 1fr);
+    grid-template-rows: auto 1fr;
+    gap: 0.5rem 1rem;
+    overflow: hidden;
+    padding: 1rem 1rem 1rem 0;
+    border-radius: 1.375rem;
+    background: var(--isian);
+}
+
+.anggota-gambar {
+    position: relative;
+    grid-row: 1 / span 2;
+    min-height: 8.5rem;
+    margin-block: -1rem;
+}
+
+.anggota-gambar img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+.anggota h2 {
+    font-size: 1.375rem;
+    font-weight: 800;
+    font-stretch: 94%;
+    line-height: 1.12;
+    letter-spacing: -0.015em;
+}
+
+.anggota dl {
+    display: grid;
+    align-content: end;
+    gap: 0.25rem;
+}
+
+.anggota dl div {
+    display: flex;
+    gap: 0.4em;
+}
+
+.anggota dt {
+    color: var(--tinta-redup);
+}
+
+/* Peran sudah jelas dari isinya; labelnya hanya untuk pembaca layar. */
+.anggota dl div:last-child dt {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+}
+
+.anggota dd {
+    font-variant-numeric: tabular-nums;
+}
+
+.anggota .peran {
+    font-weight: 700;
+}
+
+/* Arsitektur */
+.peta {
+    position: relative;
+    margin-top: 1.25rem;
+}
+
+.peta-gambar {
+    position: relative;
+}
+
+.peta img {
+    width: 100%;
+}
+
+/* Lapisan bergerak di atas ilustrasi */
+.gerak {
+    position: absolute;
+    inset: 0;
+}
+
+.gerak svg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+}
+
+.lampu {
+    fill: #1d2b57;
+    stroke: none;
+    opacity: 0;
+    animation: kedip 2.8s steps(1) infinite;
+}
+
+/* 20 gambar panah berjajar; diputar sekali saat halaman dibuka */
+.panah {
+    position: absolute;
+    background-repeat: no-repeat;
+    background-position: 100% 0;
+    background-size: 2000% 100%;
+    animation: pilih 900ms steps(20, jump-none) 450ms backwards;
+}
+
+@keyframes kedip {
+    0%, 100% { opacity: 0; }
+    38% { opacity: 1; }
+    47% { opacity: 0; }
+    70% { opacity: 1; }
+    75% { opacity: 0; }
+}
+
+@keyframes pilih {
+    from { background-position: 0 0; }
+}
+
+.label {
+    display: grid;
+    padding: 0.875rem 1.125rem;
+    border-radius: var(--sudut);
+    background: var(--isian);
+    color: var(--tinta);
+    line-height: 1.35;
+}
+
+.label-nama {
+    font-weight: 700;
+}
+
+.tanda {
+    position: absolute;
+    padding: 0.25rem 0.625rem;
+    border-radius: 0.5rem;
+    background: var(--dasar);
+    color: var(--tinta);
+    font-size: 0.9375rem;
+    font-weight: 750;
+}
+
+.tanda-kamu { top: 17%; left: 59%; }
+.tanda-lb { top: 26%; left: 3%; }
+.tanda-db { top: 86%; left: 8%; }
+
+.label strong {
+    font-size: 1.0625rem;
+    font-weight: 800;
+    letter-spacing: -0.01em;
+}
+
+.label-aktif {
+    background: var(--tinta);
+    color: #ffffff;
+}
+
+/* HP dan tablet: bidang warna hanya di bagian atas */
+@media (max-width: 59.99rem) {
+    .tata-panggung .penanda {
+        height: 19.5rem;
+    }
+
+    h1 {
+        font-size: 2.25rem;
+    }
+
+    .penanda-gambar {
+        top: 2.25rem;
+        left: 0;
+        width: 100%;
+    }
+
+    .konten {
+        position: relative;
+        padding: 1.25rem 1.25rem 2.5rem;
+        background: var(--dasar);
+    }
+
+    .tata-panggung .konten {
+        margin-top: -1.5rem;
+        border-radius: 1.5rem 1.5rem 0 0;
+    }
+
+    .navigasi {
+        margin-bottom: 1.5rem;
+    }
+
+    .navigasi ul {
+        width: 100%;
+        justify-content: space-between;
+    }
+
+    .navigasi a {
+        padding-inline: 0.75rem;
+        font-size: 1rem;
+    }
+
+    .menu-judul {
+        font-size: 1.625rem;
+    }
+
+    .masuk {
+        max-width: 30rem;
+        margin: 0.5rem auto 0;
+    }
+
+    .gerak-peta {
+        display: none;
+    }
+
+    .peta picture img {
+        border-radius: 1.375rem;
+        background: var(--server);
+    }
+
+    .peta ul {
+        display: grid;
+        gap: 0.625rem;
+        margin-top: 0.875rem;
+    }
+
+    .label-kamu {
+        display: none;
+    }
+}
+
+@media (min-width: 40rem) and (max-width: 59.99rem) {
+    .menu,
+    .anggota {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .tata-panggung .penanda {
+        height: 34rem;
+    }
+
+    .penanda-gambar {
+        top: 0;
+    }
+
+    .peta {
+        max-width: 32rem;
+        margin-inline: auto;
+    }
+}
+
+@media (max-width: 22.99rem) {
+    .navigasi a {
+        padding-inline: 0.5rem;
+        font-size: 0.875rem;
+    }
+
+    .anggota li {
+        grid-template-columns: 6.5rem minmax(0, 1fr);
+    }
+}
+
+/* Laptop dan proyektor: satu layar penuh berwarna server, ukuran mengikuti tinggi layar */
+@media (min-width: 60rem) {
+    html {
+        font-size: clamp(0.875rem, 0.25rem + 1.4vh, 1.375rem);
+    }
+
+    body {
+        min-height: 100vh;
+        background: var(--server);
+        font-size: 1.125rem;
+    }
+
+    h1 {
+        font-size: 3rem;
+    }
+
+    .penanda {
+        padding: 2rem 2.25rem;
+    }
+
+    .navigasi {
+        flex: none;
+    }
+
+    /* Ilustrasi besar di kiri, panel putih di kanan */
+    .tata-panggung {
+        display: grid;
+        grid-template-columns: minmax(0, 57fr) minmax(0, 43fr);
+    }
+
+    .tata-panggung .penanda {
+        position: sticky;
+        top: 0;
+        height: 100vh;
+        margin-right: -4rem;
+        padding-right: 0;
+    }
+
+    .tata-panggung .penanda-nama {
+        font-size: min(11.5vw, 11.5rem);
+        line-height: 0.86;
+    }
+
+    .tata-panggung .penanda-jam {
+        margin-top: 1.125rem;
+        font-size: 1.0625rem;
+    }
+
+    .penanda-gambar {
+        bottom: 0;
+        left: 0;
+        width: min(100%, 101.2vh);
+    }
+
+    .tata-panggung .konten {
+        position: relative;
+        z-index: 1;
+        display: flex;
+        flex-direction: column;
+        min-height: calc(100vh - 2.5rem);
+        margin: 1.25rem 1.25rem 1.25rem 0;
+        padding: 1.5rem;
+        border-radius: var(--sudut-besar);
+        background: var(--dasar);
+    }
+
+    .tata-panggung main {
+        display: flex;
+        flex: 1;
+        flex-direction: column;
+    }
+
+    .tata-panggung .navigasi {
+        margin-bottom: 1.75rem;
+    }
+
+    .masuk {
+        width: 100%;
+        max-width: 27rem;
+        margin: auto;
+    }
+
+    .masuk h1 {
+        font-size: 3.25rem;
+    }
+
+    .menu {
+        flex: 1;
+        grid-template-rows: 1fr 1fr;
+    }
+
+    .menu a {
+        grid-template-rows: minmax(7rem, 1fr) auto auto;
+    }
+
+    /* Halaman lebar: penanda di kiri atas, navigasi di kanan atas */
+    .tata-lebar {
+        display: flex;
+        flex-direction: column;
+        height: 100vh;
+        min-height: 40rem;
+    }
+
+    .tata-lebar .penanda {
+        display: flex;
+        align-items: flex-end;
+        gap: 1.5rem;
+        padding: 1.375rem 2.25rem 1.125rem;
+    }
+
+    .tata-lebar .penanda-jam {
+        font-size: 1rem;
+    }
+
+    .tata-lebar .penanda-nama {
+        font-size: 6rem;
+        line-height: 0.8;
+    }
+
+    @media (max-width: 71.99rem) {
+        .tata-lebar .penanda {
+            gap: 1rem;
+        }
+
+        .tata-lebar .penanda-nama {
+            font-size: 5rem;
+        }
+
+        .tata-lebar .penanda-jam {
+            font-size: 0.8125rem;
+        }
+    }
+
+    .tata-lebar .navigasi {
+        position: absolute;
+        z-index: 2;
+        top: 1.75rem;
+        right: 2.25rem;
+    }
+
+    .tata-lebar .navigasi ul {
+        background: var(--dasar);
+    }
+
+    .tata-lebar .konten {
+        display: flex;
+        flex: 1;
+        flex-direction: column;
+        min-height: 0;
+    }
+
+    .tata-lebar main {
+        display: flex;
+        flex: 1;
+        flex-direction: column;
+        min-height: 0;
+    }
+
+    /* Lima kartu berdiri sejajar */
+    main:has(.anggota) {
+        margin: 0 1.25rem 1.25rem;
+        padding: 1.75rem;
+        border-radius: var(--sudut-besar);
+        background: var(--dasar);
+    }
+
+    .anggota {
+        flex: 1;
+        grid-template-rows: minmax(8rem, 1fr) auto auto;
+        grid-template-columns: repeat(5, minmax(0, 1fr));
+        gap: 0 1rem;
+        min-height: 0;
+    }
+
+    .anggota li {
+        grid-template-columns: minmax(0, 1fr);
+        grid-row: span 3;
+        grid-template-rows: subgrid;
+        row-gap: 1rem;
+        padding: 0 1.25rem 1.375rem;
+    }
+
+    .anggota-gambar {
+        grid-row: auto;
+        min-height: 0;
+        margin: 0 -1.25rem;
+    }
+
+    .anggota-gambar img {
+        object-position: 50% 60%;
+    }
+
+    .anggota h2 {
+        font-size: 1.375rem;
+        overflow-wrap: anywhere;
+    }
+
+    .anggota .peran {
+        font-size: 1.25rem;
+        line-height: 1.25;
+    }
+
+    .anggota dl {
+        grid-template-rows: auto minmax(2.9em, auto);
+        align-content: start;
+    }
+
+    /* Layar tinggi: teks kartu diperbesar supaya terbaca dari jauh */
+    @media (min-width: 75rem) {
+        .anggota h2 {
+            font-size: 1.625rem;
+        }
+    }
+
+    @media (min-width: 85rem) and (min-height: 50rem) {
+        .anggota h2 {
+            font-size: 1.875rem;
+        }
+
+        .anggota dl {
+            gap: 0.5rem;
+            font-size: 1.25rem;
+        }
+
+        .anggota .peran {
+            font-size: 1.4375rem;
+        }
+    }
+
+    /* Peta memenuhi sisa layar */
+    main:has(.peta) {
+        position: relative;
+        padding: 0.75rem 2.25rem 0;
+        color: var(--di-atas-server);
+    }
+
+    main:has(.peta) .pengantar {
+        max-width: 24ch;
+        color: inherit;
+        font-size: 1.25rem;
+    }
+
+    .peta {
+        position: absolute;
+        right: 0;
+        bottom: 0;
+        left: 0;
+        width: min(100vw, 178.5vh - 14rem);
+        margin: 0 auto;
+    }
+
+    .tanda {
+        display: none;
+    }
+
+    .gerak-peta-hp {
+        display: none;
+    }
+
+    .label {
+        position: absolute;
+        width: max-content;
+        padding: 0.625rem 0.9375rem;
+        background: var(--dasar);
+        font-size: 1rem;
+        line-height: 1.3;
+    }
+
+    .label-aktif {
+        background: var(--tinta);
+    }
+
+    .label strong {
+        font-size: 1.3125rem;
+    }
+
+    .label-kamu { top: 85%; left: 3%; }
+    .label-lb { right: 71%; bottom: 51%; }
+    .label-web1 { bottom: 88.5%; left: 43%; }
+    .label-web2 { top: 83%; left: 62%; }
+    .label-db { bottom: 79%; right: 2%; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .paket {
+        display: none;
+    }
+
+    *,
+    *::before,
+    *::after {
+        animation: none !important;
+        transition: none !important;
+    }
+}
